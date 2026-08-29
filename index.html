@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فروشگاه استیچ | Stitch Luxury Boutique</title>
+  <meta name="description" content="بوتیک و فروشگاه اختصاصی استیچ - کالکشن‌های لوکس، پوشاک دست‌دوز، اکسسوری و چرم طبیعی با امکان سفارش مستقیم در تلگرام" />
+  <meta property="og:title" content="فروشگاه استیچ | Stitch Luxury Boutique" />
+  <meta property="og:description" content="بوتیک و فروشگاه اختصاصی استیچ - کالکشن‌های لوکس، پوشاک دست‌دوز، اکسسوری و چرم طبیعی با امکان سفارش مستقیم در تلگرام" />
+  <meta property="og:type" content="website" />
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <div class="nav-inner">
+        <!-- Logo -->
+        <a href="index.html" class="brand-logo" id="headerBrandLogo">
+          <div class="logo-icon-box">S</div>
+          <div>
+            <span class="brand-name">STITCH</span>
+            <span class="brand-sub">LUXURY BOUTIQUE</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html" class="nav-link active" id="navHomeLink">صفحه اصلی</a></li>
+            <li><a href="products.html" class="nav-link" id="navProductsLink">محصولات و کالکشن‌ها</a></li>
+            <li><a href="about.html" class="nav-link" id="navAboutLink">داستان برند ما</a></li>
+            <li><a href="contact.html" class="nav-link" id="navContactLink">تماس و پشتیبانی</a></li>
+          </ul>
+        </nav>
+
+        <!-- Nav Actions -->
+        <div class="nav-actions">
+          <button class="action-icon-btn" id="cartButton" aria-label="سبد خرید">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="cart-count-badge" style="display: none;">۰</span>
+          </button>
+
+          <a href="https://t.me/StitchBoutiqueAdmin" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-sm" id="headerTelegramBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            <span>سفارش تلگرامی</span>
+          </a>
+
+          <button class="action-icon-btn mobile-menu-btn" id="mobileMenuToggle" aria-label="منوی موبایل">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay">
+    <div class="mobile-nav-panel">
+      <div>
+        <div class="mobile-nav-header">
+          <div class="brand-logo">
+            <div class="logo-icon-box">S</div>
+            <div>
+              <span class="brand-name">STITCH</span>
+              <span class="brand-sub">LUXURY BOUTIQUE</span>
+            </div>
+          </div>
+          <button class="modal-close-btn" id="mobileNavClose">✕</button>
+        </div>
+        <ul class="mobile-nav-links">
+          <li><a href="index.html" class="mobile-nav-link active">صفحه اصلی</a></li>
+          <li><a href="products.html" class="mobile-nav-link">محصولات و کالکشن‌ها</a></li>
+          <li><a href="about.html" class="mobile-nav-link">داستان برند ما</a></li>
+          <li><a href="contact.html" class="mobile-nav-link">تماس و پشتیبانی</a></li>
+        </ul>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <button class="btn btn-primary" onclick="openCartDrawer(); document.getElementById('mobileNavClose').click();" style="width: 100%;">
+          سبد خرید من
+        </button>
+        <a href="https://t.me/StitchBoutiqueAdmin" target="_blank" rel="noopener noreferrer" class="btn btn-telegram" style="width: 100%;">
+          پشتیبانی تلگرام
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Flyout Drawer -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay">
+    <div class="cart-drawer-panel">
+      <div class="cart-drawer-header">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <h3 style="font-size: 1.2rem; font-weight: 800;">سبد خرید شما</h3>
+          <span class="badge badge-gold cart-count-badge" style="position: static; display: inline-flex;">۰</span>
+        </div>
+        <button class="modal-close-btn" id="cartDrawerClose" style="position: static;">✕</button>
+      </div>
+
+      <div class="cart-drawer-body" id="cartDrawerItems">
+        <!-- Rendered Dynamically via JS -->
+      </div>
+
+      <div class="cart-drawer-footer">
+        <div style="margin-bottom: 1rem;">
+          <div style="display: flex; gap: 0.5rem;">
+            <input type="text" id="discountInput" placeholder="کد تخفیف (مثال: STITCH2025)" class="form-control" style="padding: 0.5rem 0.85rem; font-size: 0.85rem;" />
+            <button type="button" id="applyDiscountBtn" class="btn btn-outline btn-sm">اعمال</button>
+          </div>
+        </div>
+        <div class="cart-summary-row">
+          <span>جمع اقلام:</span>
+          <span id="cartDrawerSubtotal" class="price-val">۰ تومان</span>
+        </div>
+        <div class="cart-summary-row">
+          <span>هزینه ارسال:</span>
+          <span style="color: var(--accent-emerald);">رایگان (ویژه اعضا)</span>
+        </div>
+        <div class="cart-summary-row total">
+          <span>مبلغ قابل پرداخت:</span>
+          <span id="cartDrawerTotal" class="price-val">۰ تومان</span>
+        </div>
+        <button class="btn btn-telegram" onclick="generateTelegramCartOrder()" style="width: 100%; margin-top: 1.25rem; font-size: 1rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+          ثبت نهایی و ارسال به تلگرام
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickViewOverlay">
+    <div id="quickViewContainer" style="width: 100%; display: flex; justify-content: center;"></div>
+  </div>
+
+  <!-- Floating Telegram Support Button -->
+  <a href="https://t.me/StitchBoutiqueAdmin" target="_blank" rel="noopener noreferrer" class="floating-telegram-btn" id="floatingTelegramBtn" aria-label="پشتیبانی تلگرام">
+    <div class="floating-telegram-pulse"></div>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="22" y1="2" x2="11" y2="13"></line>
+      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+    </svg>
+    <span>سفارش سریع تلگرام</span>
+  </a>
+
+  <!-- ==========================================================================
+       MAIN CONTENT
+       ========================================================================== -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="heroSection">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Text Content -->
+          <div class="hero-text-col">
+            <div class="hero-tag">
+              <span>✨</span>
+              <span>کالکشن انحصاری پاییز و زمستان ۲۰۲۵</span>
+            </div>
+            <h1 class="hero-title">
+              تلفیق اصالت، هنر دوخت و <br />
+              <span class="highlight">زیبایی بی‌بدیل مینیمال</span>
+            </h1>
+            <p class="hero-subtitle">
+              در استیچ، هر قطعه لباس و اکسسوری تنها یک محصول نیست؛ بلکه اثری هنری دست‌دوز با بهترین متریال ارگانیک جهان است که وقار و تمایز استایل شما را تضمین می‌کند.
+            </p>
+            <div class="hero-cta-group">
+              <a href="products.html" class="btn btn-primary" id="heroExploreBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                مشاهده محصولات
+              </a>
+              <a href="https://t.me/StitchBoutiqueAdmin" target="_blank" rel="noopener noreferrer" class="btn btn-telegram" id="heroTelegramBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+                مشاوره مستقیم در تلگرام
+              </a>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="hero-stats-row">
+              <div class="hero-stat-item">
+                <h4>۱۰۰٪</h4>
+                <p>پشم و ابریشم طبیعی</p>
+              </div>
+              <div class="hero-stat-item">
+                <h4>۴.۹ / ۵</h4>
+                <p>رضایت مشتریان VIP</p>
+              </div>
+              <div class="hero-stat-item">
+                <h4>۲۴h</h4>
+                <p>پاسخگویی سریع تلگرام</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Visual Card -->
+          <div class="hero-visual-card">
+            <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=1000&q=80" alt="Stitch Luxury Collection" class="hero-main-image" />
+            
+            <div class="floating-glass-badge">
+              <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--accent-gold); display: flex; align-items: center; justify-content: center; color: #000; font-weight: 800;">
+                ★
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 0.95rem; color: var(--text-primary);">کالکشن دست‌دوز ناپولی</div>
+                <div style="font-size: 0.8rem; color: var(--accent-gold-light);">تعداد محدود با شناسنامه اصالت</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features / Trust Strip -->
+    <section style="padding: 2rem 0;">
+      <div class="container">
+        <div class="features-grid">
+          <div class="feature-card glass-card">
+            <div class="feature-icon-box">🧵</div>
+            <h3 class="feature-title">دوخت سفارشی و دست‌ساز</h3>
+            <p class="feature-text">توسط ماهرترین خیاطان با الگوبرداری از بروزترین متدهای خیاطی میلان و لندن.</p>
+          </div>
+
+          <div class="feature-card glass-card">
+            <div class="feature-icon-box">✈️</div>
+            <h3 class="feature-title">ارسال سریع و رایگان</h3>
+            <p class="feature-text">بسته‌بندی لوکس کادویی به همراه کاور ضدآب و ارسال اکسپرس به سراسر کشور.</p>
+          </div>
+
+          <div class="feature-card glass-card">
+            <div class="feature-icon-box">💬</div>
+            <h3 class="feature-title">ثبت سفارش آسان در تلگرام</h3>
+            <p class="feature-text">بدون پیچیدگی‌های پرداخت بانکی، مستقیماً از طریق تلگرام با پشتیبان گفتگو کنید.</p>
+          </div>
+
+          <div class="feature-card glass-card">
+            <div class="feature-icon-box">🛡️</div>
+            <h3 class="feature-title">تضمین مادام‌العمر اصالت</h3>
+            <p class="feature-text">تمام کالاهای چرمی و پارچه‌ای دارای گارانتی بی‌قید و شرط اصالت متریال هستند.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section style="padding: 4rem 0;" id="featuredSection">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">منتخب خاص‌پوشان</span>
+          <h2 class="section-title">شاهکارهای منتخب استیچ</h2>
+          <p class="section-desc">مجموعه‌ای از برترین قطعات دوخته‌شده با جزئیات استثنایی و متریال دست‌چین شده</p>
+        </div>
+
+        <!-- Featured Products Grid -->
+        <div class="products-grid" id="featuredProductsGrid">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <div style="text-align: center; margin-top: 3.5rem;">
+          <a href="products.html" class="btn btn-outline" style="padding: 0.9rem 2.5rem; font-size: 1rem;">
+            مشاهده تمام محصولات و کاتالوگ کامل
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Telegram Quick Order Banner -->
+    <section class="container">
+      <div class="telegram-banner glass-card" id="telegramBanner">
+        <div>
+          <span class="badge badge-blue" style="margin-bottom: 1rem;">سفارش مستقیم و بی‌واسطه</span>
+          <h2 class="telegram-banner-title">خرید سریع و آسان از طریق بات و ادمین تلگرام</h2>
+          <p class="telegram-banner-desc">
+            کافیست محصول مورد نظر خود را انتخاب کنید یا سایز و رنگ اختصاصی‌تان را برای ادمین تلگرام استیچ بفرستید. کارشناسان استایلینگ ما بلافاصله سفارش شما را نهایی خواهند کرد.
+          </p>
+          <div class="telegram-banner-features">
+            <div class="tb-feat">
+              <span style="color: var(--accent-emerald);">✔</span> مشاوره سایز و فیت
+            </div>
+            <div class="tb-feat">
+              <span style="color: var(--accent-emerald);">✔</span> تاییدیه پرداخت سریع کارت‌به‌کارت
+            </div>
+            <div class="tb-feat">
+              <span style="color: var(--accent-emerald);">✔</span> پیگیری لحظه‌ای بارنامه
+            </div>
+          </div>
+          <a href="https://t.me/StitchBoutiqueAdmin" target="_blank" rel="noopener noreferrer" class="btn btn-telegram" style="font-size: 1.05rem;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            ارتباط با ادمین تلگرام (@StitchBoutiqueAdmin)
+          </a>
+        </div>
+        <div style="text-align: center;">
+          <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=600&q=80" alt="Telegram Shopping" style="border-radius: var(--radius-md); border: 1px solid var(--border-glass); box-shadow: var(--shadow-lg); max-height: 280px; width: 100%; object-fit: cover;" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand About -->
+        <div>
+          <div class="brand-logo" style="margin-bottom: 1.25rem;">
+            <div class="logo-icon-box">S</div>
+            <div>
+              <span class="brand-name">STITCH</span>
+              <span class="brand-sub">LUXURY BOUTIQUE</span>
+            </div>
+          </div>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.8; margin-bottom: 1.5rem;">
+            برند استیچ ارائه‌دهنده پوشاک و اکسسوری‌های لوکس دست‌ساز با الهام از هنر خیاطی کلاسیک و مینیمالیسم مدرن است. ما زیبایی را در جزئیات خلق می‌کنیم.
+          </p>
+          <div class="footer-social-links">
+            <a href="https://t.me/StitchBoutiqueAdmin" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="تلگرام">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="اینستاگرام">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="tel:02188889999" class="social-btn" aria-label="تماس تلفنی">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer-title">دسترسی سریع</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">صفحه اصلی</a></li>
+            <li><a href="products.html">کاتالوگ محصولات</a></li>
+            <li><a href="about.html">داستان و اصالت برند</a></li>
+            <li><a href="contact.html">تماس و سفارشات</a></li>
+          </ul>
+        </div>
+
+        <!-- Categories -->
+        <div>
+          <h4 class="footer-title">دسته‌بندی‌ها</h4>
+          <ul class="footer-links">
+            <li><a href="products.html">پوشاک لوکس و پالتو</a></li>
+            <li><a href="products.html">چرم طبیعی و کیف</a></li>
+            <li><a href="products.html">اکسسوری و ساعت</a></li>
+            <li><a href="products.html">عطر و رایحه اختصاصی</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <h4 class="footer-title">اطلاعات تماس و آدرس</h4>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.8; margin-bottom: 0.75rem;">
+            📍 تهران، خیابان فرشته، مجتمع تجاری استیچ، طبقه ۲
+          </p>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.5rem;">
+            📞 تلفن بوتیک: <span class="persian-num">۰۲۱-۸۸۸۸۹۹۹۹</span>
+          </p>
+          <p style="color: var(--text-secondary); font-size: 0.85rem;">
+            💬 تلگرام سفارشات: <span class="en-font">@StitchBoutiqueAdmin</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          © تمامی حقوق برای بوتیک استیچ محفوظ است | طراحی شده با متدولوژی بدون نیاز به بیلد، آماده استقرار در GitHub Pages.
+        </div>
+        <div style="display: flex; gap: 1rem;">
+          <span style="color: var(--accent-gold-light);">اصالت تضمین‌شده ۱۰۰٪</span>
+          <span>•</span>
+          <span style="color: var(--accent-emerald);">پشتیبانی فعال تلگرام</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts (Vanilla JS, No Build Step) -->
+  <script src="assets/js/products-data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
